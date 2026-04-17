@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ron's Hub</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23365ebf'/><path d='M16 6L22 13H18V26H14V13H10L16 6Z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Avenir+Next:wght@300;400;500;600&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Intuit brand colors */
+    --intuit-blue: #365ebf;
+    --intuit-blue-dark: #1a3a8c;
+    --intuit-blue-mid: #2d50a8;
+    --intuit-blue-light: #e8edf9;
+    --intuit-blue-xlight: #f2f5fc;
+
+    --qb-green: #2CA01C;
+    --qb-green-dark: #1e7a14;
+    --qb-green-light: #e8f5e6;
+
+    --intuit-navy: #0a1f44;
+    --intuit-slate: #393a3d;
+    --intuit-gray: #6b6c72;
+    --intuit-gray-light: #b0b2ba;
+    --intuit-border: #d4d6de;
+    --intuit-border-light: #eaecf2;
+    --intuit-bg: #f7f8fc;
+    --intuit-white: #ffffff;
+
+    --red: #d52b1e;
+    --red-light: #fdf0ef;
+    --amber: #e07d10;
+    --amber-light: #fef4e6;
+
+    --slack-purple: #4a154b;
+    --slack-light: #f4eef5;
+    --slack-border: #c9a8cb;
+
+    --shadow-sm: 0 1px 3px rgba(54,94,191,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(54,94,191,0.1), 0 2px 4px rgba(0,0,0,0.05);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', 'Avenir Next', -apple-system, sans-serif;
+    background: var(--intuit-bg);
+    color: var(--intuit-slate);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 256px 1fr;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--intuit-navy);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .sidebar-top {
+    padding: 1.75rem 1.5rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--intuit-blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.03em;
+  }
+
+  .date-display {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .date-day {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 2px;
+  }
+
+  .date-full {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .sidebar-nav {
+    padding: 1.25rem 1rem;
+    flex: 1;
+  }
+
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    padding: 0 8px;
+    margin-bottom: 6px;
+    margin-top: 1rem;
+  }
+
+  .nav-section-label:first-child { margin-top: 0; }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    transition: all 0.15s;
+    margin-bottom: 2px;
+  }
+
+  .nav-item:hover { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.9); }
+  .nav-item.active { background: var(--intuit-blue); color: #fff; font-weight: 500; }
+
+  .nav-icon {
+    width: 16px; height: 16px;
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+
+  .nav-item.active .nav-icon { opacity: 1; }
+
+  .nav-count {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.7);
+    padding: 1px 7px;
+    border-radius: 99px;
+  }
+
+  .nav-item.active .nav-count {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+  }
+
+  .sidebar-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    line-height: 1.6;
+  }
+
+  .slack-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--qb-green);
+    flex-shrink: 0;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    padding: 2rem 2.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .main-title-wrap {}
+
+  .main-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--intuit-blue);
+    margin-bottom: 4px;
+  }
+
+  .main-title {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--intuit-navy);
+    letter-spacing: -0.02em;
+  }
+
+  .header-actions { display: flex; gap: 8px; }
+
+  .btn {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1.5px solid var(--intuit-border);
+    background: var(--intuit-white);
+    color: var(--intuit-slate);
+  }
+
+  .btn:hover { border-color: var(--intuit-blue); color: var(--intuit-blue); }
+
+  .btn-primary {
+    background: var(--intuit-blue);
+    border-color: var(--intuit-blue);
+    color: #fff;
+  }
+
+  .btn-primary:hover { background: var(--intuit-blue-mid); border-color: var(--intuit-blue-mid); color: #fff; }
+
+  /* ── STATS ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .stat-card {
+    background: var(--intuit-white);
+    border: 1.5px solid var(--intuit-border-light);
+    border-radius: 12px;
+    padding: 1.25rem 1.25rem 1rem;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--intuit-blue-light);
+  }
+
+  .stat-card.green::before { background: var(--qb-green-light); }
+  .stat-card.accent::before { background: var(--intuit-blue); }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--intuit-gray);
+    margin-bottom: 8px;
+  }
+
+  .stat-value {
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--intuit-navy);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-card.green .stat-value { color: var(--qb-green-dark); }
+  .stat-card.accent .stat-value { color: var(--intuit-blue); }
+
+  .stat-sub {
+    font-size: 12px;
+    color: var(--intuit-gray-light);
+    margin-top: 4px;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-card {
+    background: var(--intuit-white);
+    border: 1.5px solid var(--intuit-border-light);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .progress-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--intuit-slate);
+  }
+
+  .progress-pct {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--intuit-blue);
+  }
+
+  .progress-track {
+    height: 8px;
+    background: var(--intuit-blue-xlight);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--intuit-blue), var(--qb-green));
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ── ADD TASK ── */
+  .add-card {
+    background: var(--intuit-white);
+    border: 1.5px solid var(--intuit-border-light);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .add-card:focus-within {
+    border-color: var(--intuit-blue);
+    box-shadow: 0 0 0 3px rgba(54,94,191,0.1);
+  }
+
+  .add-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--intuit-slate);
+    background: transparent;
+  }
+
+  .add-input::placeholder { color: var(--intuit-gray-light); }
+
+  .add-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--intuit-border);
+    flex-shrink: 0;
+  }
+
+  .add-select {
+    border: none;
+    background: transparent;
+    font-size: 12px;
+    font-family: inherit;
+    color: var(--intuit-gray);
+    cursor: pointer;
+    outline: none;
+    font-weight: 500;
+  }
+
+  .add-cat-input {
+    width: 90px;
+    border: none;
+    background: transparent;
+    font-size: 12px;
+    font-family: inherit;
+    color: var(--intuit-gray);
+    outline: none;
+  }
+
+  .add-cat-input::placeholder { color: var(--intuit-gray-light); }
+
+  /* ── FILTERS ── */
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .filter-label-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--intuit-gray);
+    margin-right: 4px;
+  }
+
+  .filter-pill {
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: inherit;
+    border: 1.5px solid var(--intuit-border);
+    border-radius: 99px;
+    background: var(--intuit-white);
+    color: var(--intuit-gray);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-pill:hover { border-color: var(--intuit-blue); color: var(--intuit-blue); }
+  .filter-pill.active { background: var(--intuit-blue); border-color: var(--intuit-blue); color: #fff; }
+
+  /* ── TASK LIST ── */
+  .task-list { display: flex; flex-direction: column; gap: 6px; }
+
+  .task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--intuit-white);
+    border: 1.5px solid var(--intuit-border-light);
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.15s;
+    animation: fadeSlide 0.2s ease;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .task-item:hover { border-color: var(--intuit-blue); box-shadow: var(--shadow-md); }
+  .task-item.done { opacity: 0.5; }
+  .task-item.slack-task { border-left: 3px solid var(--slack-purple); }
+
+  .check-btn {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--intuit-border);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .check-btn:hover { border-color: var(--qb-green); }
+  .check-btn.checked { background: var(--qb-green); border-color: var(--qb-green); }
+
+  .check-icon { width: 10px; height: 10px; display: none; }
+  .check-btn.checked .check-icon { display: block; }
+
+  .priority-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .p-high { background: var(--red); }
+  .p-med { background: var(--amber); }
+  .p-low { background: var(--qb-green); }
+
+  .task-text {
+    flex: 1;
+    font-size: 14px;
+    color: var(--intuit-slate);
+    line-height: 1.4;
+  }
+
+  .task-item.done .task-text {
+    text-decoration: line-through;
+    color: var(--intuit-gray-light);
+  }
+
+  .task-cat {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--intuit-gray-light);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .slack-badge {
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--slack-light);
+    color: var(--slack-purple);
+    border: 1px solid var(--slack-border);
+    border-radius: 99px;
+    padding: 2px 9px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+  }
+
+  .del-btn {
+    width: 24px; height: 24px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--intuit-gray-light);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+
+  .del-btn:hover { color: var(--red); background: var(--red-light); }
+
+  .empty {
+    text-align: center;
+    padding: 3rem;
+    color: var(--intuit-gray-light);
+    font-size: 14px;
+    background: var(--intuit-white);
+    border: 1.5px dashed var(--intuit-border);
+    border-radius: 12px;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    background: var(--intuit-navy);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 99px;
+    opacity: 0;
+    transition: all 0.25s;
+    pointer-events: none;
+    z-index: 999;
+    box-shadow: var(--shadow-md);
+  }
+
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--intuit-border); border-radius: 99px; }
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand-logo">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 2L14 7H10V16H8V7H4L9 2Z" fill="white"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Ron's Hub</div>
+          <div class="brand-sub">Personal Dashboard</div>
+        </div>
+      </div>
+      <div class="date-display">
+        <div class="date-day" id="date-day"></div>
+        <div class="date-full" id="date-full"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Views</div>
+      <button class="nav-item active" onclick="setTab('All', this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+        All tasks
+        <span class="nav-count" id="count-All">0</span>
+      </button>
+      <button class="nav-item" onclick="setTab('Work', this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="5" width="14" height="10" rx="1.5"/><path d="M5 5V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1"/></svg>
+        Work
+        <span class="nav-count" id="count-Work">0</span>
+      </button>
+      <button class="nav-item" onclick="setTab('Health', this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 13s-5-3.5-5-7a4 4 0 0 1 5-3.87A4 4 0 0 1 13 6c0 3.5-5 7-5 7z"/></svg>
+        Health
+        <span class="nav-count" id="count-Health">0</span>
+      </button>
+      <button class="nav-item" onclick="setTab('Personal', this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/></svg>
+        Personal
+        <span class="nav-count" id="count-Personal">0</span>
+      </button>
+
+      <div class="nav-section-label" style="margin-top:1.5rem">Priority</div>
+      <button class="nav-item" onclick="setTab('high', this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><line x1="8" y1="5" x2="8" y2="8"/><line x1="8" y1="10" x2="8" y2="11"/></svg>
+        High priority
+        <span class="nav-count" id="count-high">0</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="slack-status">
+        <div class="status-dot"></div>
+        Slack connected
+      </div>
+      Last synced: just now
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="main-header">
+      <div class="main-title-wrap">
+        <div class="main-eyebrow">Friday, April 17</div>
+        <div class="main-title" id="view-title">All tasks</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" onclick="clearDone()">Clear done</button>
+        <button class="btn btn-primary" onclick="document.getElementById('new-task-input').focus()">+ New task</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row" id="stats-row"></div>
+
+    <!-- PROGRESS -->
+    <div class="progress-card">
+      <div class="progress-header">
+        <div class="progress-label">Daily progress</div>
+        <div class="progress-pct" id="pct-label">0%</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- ADD TASK -->
+    <div class="add-card">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#b0b2ba" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><line x1="8" y1="5" x2="8" y2="11"/><line x1="5" y1="8" x2="11" y2="8"/></svg>
+      <input type="text" id="new-task-input" class="add-input" placeholder="Add a new task…" />
+      <div class="add-divider"></div>
+      <select id="new-task-pri" class="add-select">
+        <option value="high">High</option>
+        <option value="med" selected>Med</option>
+        <option value="low">Low</option>
+      </select>
+      <div class="add-divider"></div>
+      <input type="text" id="new-task-cat" class="add-cat-input" placeholder="Category" />
+      <button class="btn btn-primary" style="height:30px;padding:0 14px;font-size:13px;" onclick="addTask()">Add</button>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar" id="filter-bar"></div>
+
+    <!-- TASK LIST -->
+    <div class="task-list" id="task-list"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'ron-intuit-hub-v1';
+
+const defaultTasks = [
+  { id: 1, text: 'Review morning emails', done: false, priority: 'high', cat: 'Work' },
+  { id: 2, text: 'Team standup meeting', done: true, priority: 'high', cat: 'Work' },
+  { id: 3, text: 'Exercise for 30 minutes', done: false, priority: 'med', cat: 'Health' },
+  { id: 4, text: 'Read for 20 minutes', done: false, priority: 'low', cat: 'Personal' },
+  { id: 5, text: 'Prep dinner', done: true, priority: 'med', cat: 'Personal' },
+  { id: 101, text: 'Set up Monday meeting invite with Anthony Lucero (4/23 event power)', done: false, priority: 'high', cat: 'Work', slack: true },
+  { id: 102, text: 'Follow up with Cliff on Zoom options for library space (Partner Council)', done: false, priority: 'high', cat: 'Work', slack: true },
+  { id: 103, text: 'Escalate wifi request for B9 parking lot (EABP event)', done: false, priority: 'high', cat: 'Work', slack: true },
+  { id: 104, text: 'Share event deck with Rodrigo Allegretti and Prathush Dathuri', done: false, priority: 'med', cat: 'Work', slack: true },
+  { id: 105, text: 'Weigh in on U-shape setup logistics for BOD Day 1 vs Day 2', done: false, priority: 'med', cat: 'Work', slack: true },
+  { id: 106, text: 'Keep Chris informed on wifi findings for Eliza / EABP', done: false, priority: 'low', cat: 'Work', slack: true },
+];
+
+let state = { tasks: [], activeTab: 'All', nextId: 200 };
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) state = JSON.parse(saved);
+  else state.tasks = defaultTasks;
+} catch(e) { state.tasks = defaultTasks; }
+
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function setTab(cat, el) {
+  state.activeTab = cat;
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+  const titles = { All: 'All tasks', Work: 'Work tasks', Health: 'Health tasks', Personal: 'Personal tasks', high: 'High priority' };
+  document.getElementById('view-title').textContent = titles[cat] || cat + ' tasks';
+  render();
+}
+
+function visibleTasks() {
+  if (state.activeTab === 'All') return state.tasks;
+  if (state.activeTab === 'high') return state.tasks.filter(t => t.priority === 'high');
+  return state.tasks.filter(t => t.cat === state.activeTab);
+}
+
+function allCats() {
+  return [...new Set(state.tasks.map(t => t.cat))];
+}
+
+function addTask() {
+  const input = document.getElementById('new-task-input');
+  const pri = document.getElementById('new-task-pri').value;
+  const catInput = document.getElementById('new-task-cat');
+  const text = input.value.trim();
+  const cat = catInput.value.trim() || 'General';
+  if (!text) return;
+  state.tasks.push({ id: state.nextId++, text, done: false, priority: pri, cat });
+  input.value = ''; catInput.value = '';
+  save(); render();
+  showToast('Task added');
+}
+
+function clearDone() {
+  state.tasks = state.tasks.filter(t => !t.done);
+  save(); render();
+  showToast('Cleared completed tasks');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function render() {
+  const tasks = state.tasks;
+  const vis = visibleTasks();
+  const done = tasks.filter(t => t.done).length;
+  const total = tasks.length;
+  const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+  const rem = total - done;
+  const slackPending = tasks.filter(t => t.slack && !t.done).length;
+
+  // Date
+  const now = new Date();
+  document.getElementById('date-day').textContent = now.toLocaleDateString('en-US', { weekday: 'long' });
+  document.getElementById('date-full').textContent = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+  // Stats
+  document.getElementById('stats-row').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-label">Total tasks</div>
+      <div class="stat-value">${total}</div>
+      <div class="stat-sub">tasks today</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-label">Completed</div>
+      <div class="stat-value">${done}</div>
+      <div class="stat-sub">finished</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Remaining</div>
+      <div class="stat-value">${rem}</div>
+      <div class="stat-sub">to do</div>
+    </div>
+    <div class="stat-card accent">
+      <div class="stat-label">From Slack</div>
+      <div class="stat-value">${slackPending}</div>
+      <div class="stat-sub">action items</div>
+    </div>
+  `;
+
+  // Progress
+  document.getElementById('pct-label').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  // Nav counts
+  ['All', 'Work', 'Health', 'Personal'].forEach(c => {
+    const el = document.getElementById('count-' + c);
+    if (el) el.textContent = c === 'All'
+      ? tasks.filter(t => !t.done).length
+      : tasks.filter(t => t.cat === c && !t.done).length;
+  });
+  const highEl = document.getElementById('count-high');
+  if (highEl) highEl.textContent = tasks.filter(t => t.priority === 'high' && !t.done).length;
+
+  // Filter bar
+  const filterEl = document.getElementById('filter-bar');
+  filterEl.innerHTML = `<span class="filter-label-text">Filter:</span>` +
+    ['All', ...allCats()].map(c =>
+      `<button class="filter-pill ${state.activeTab === c ? 'active' : ''}" onclick="setTab('${c}', null)">${c}</button>`
+    ).join('');
+
+  // Task list
+  const listEl = document.getElementById('task-list');
+  if (vis.length === 0) {
+    listEl.innerHTML = '<div class="empty">No tasks in this view</div>';
+    return;
+  }
+
+  listEl.innerHTML = vis.map(t => `
+    <div class="task-item ${t.done ? 'done' : ''} ${t.slack ? 'slack-task' : ''}">
+      <button class="check-btn ${t.done ? 'checked' : ''}" onclick="toggle(${t.id})">
+        <svg class="check-icon" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2.2">
+          <polyline points="1.5,5 4,7.5 8.5,2.5"/>
+        </svg>
+      </button>
+      <div class="priority-dot p-${t.priority}"></div>
+      <span class="task-text">${esc(t.text)}</span>
+      ${t.slack
+        ? `<span class="slack-badge">Slack</span>`
+        : `<span class="task-cat">${esc(t.cat)}</span>`}
+      <button class="del-btn" onclick="del(${t.id})">×</button>
+    </div>
+  `).join('');
+}
+
+function toggle(id) {
+  const t = state.tasks.find(t => t.id === id);
+  if (t) { t.done = !t.done; if (t.done) t.slack = false; save(); render(); }
+}
+
+function del(id) {
+  state.tasks = state.tasks.filter(t => t.id !== id);
+  save(); render();
+}
+
+document.getElementById('new-task-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') addTask();
+});
+
+render();
+</script>
+</body>
+</html>
